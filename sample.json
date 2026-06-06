@@ -1,0 +1,1253 @@
+{
+    "state": {
+        "sections": [
+            {
+                "id": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "name": "Day1",
+                "createdAt": "2026-05-26T12:10:50.499Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "stage": 3,
+                "nextReviewDate": "2026-05-31",
+                "reviewCycle": {
+                    "enToJa": null,
+                    "jaToEn": null
+                }
+            },
+            {
+                "id": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "name": "Day2",
+                "createdAt": "2026-05-26T13:04:39.474Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "stage": 3,
+                "nextReviewDate": "2026-06-01",
+                "reviewCycle": {
+                    "enToJa": null,
+                    "jaToEn": null
+                }
+            },
+            {
+                "id": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "name": "Day3",
+                "createdAt": "2026-05-28T04:53:32.173Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "stage": 3,
+                "nextReviewDate": "2026-06-01",
+                "reviewCycle": {
+                    "enToJa": null,
+                    "jaToEn": null
+                }
+            },
+            {
+                "id": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "name": "Day4",
+                "createdAt": "2026-05-29T08:02:46.690Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "stage": 3,
+                "nextReviewDate": "2026-06-01",
+                "reviewCycle": {
+                    "enToJa": null,
+                    "jaToEn": null
+                }
+            },
+            {
+                "id": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "name": "Day5",
+                "createdAt": "2026-05-30T01:42:26.400Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "stage": 1,
+                "nextReviewDate": "2026-05-31",
+                "reviewCycle": {
+                    "enToJa": null,
+                    "jaToEn": null
+                }
+            }
+        ],
+        "words": [
+            {
+                "id": "4c92f80f-b635-46dd-bc5b-b6d585b81a54",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "itinerary",
+                "createdAt": "2026-05-26T12:19:45.531Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "旅程、旅行計画"
+                    }
+                ]
+            },
+            {
+                "id": "d241902a-5103-4a28-a698-20220e4c6932",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "invoice",
+                "createdAt": "2026-05-26T12:24:20.578Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "請求、請求書"
+                    }
+                ]
+            },
+            {
+                "id": "0d78ca56-2add-4bc8-a885-7d052ca6e284",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "brochure",
+                "createdAt": "2026-05-26T12:24:43.235Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "小冊子、パンフレット"
+                    }
+                ]
+            },
+            {
+                "id": "96b6bedc-e945-42e0-a9ed-f227b6aa0d81",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "venue",
+                "createdAt": "2026-05-26T12:25:00.215Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "会場、開催地"
+                    }
+                ]
+            },
+            {
+                "id": "778cffba-7ecf-480b-a4ca-72a6f073f230",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "warranty",
+                "createdAt": "2026-05-26T12:26:47.252Z",
+                "updatedAt": "2026-05-28T05:11:56.567Z",
+                "correctCount": 2,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "〜（品質など）に対する保証、〜に対する保証書（on/against）"
+                    }
+                ]
+            },
+            {
+                "id": "6d11d3d7-424c-4f7d-a093-4568ecc9d8fa",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "merchandise",
+                "createdAt": "2026-05-26T12:27:03.220Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "商品、（〜を）商う"
+                    }
+                ]
+            },
+            {
+                "id": "5add8fbb-d37c-4652-9f3b-ca8a0af83445",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "questionnaire",
+                "createdAt": "2026-05-26T12:28:14.881Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "アンケート（用紙）"
+                    }
+                ]
+            },
+            {
+                "id": "7b1b4300-1b03-46df-85a9-52fa9dbd3dd2",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "inventry",
+                "createdAt": "2026-05-26T12:38:03.919Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "在庫品、品揃え、棚卸し"
+                    }
+                ]
+            },
+            {
+                "id": "4e65832c-b9e8-4555-a5dc-6e629b946d09",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "refund",
+                "createdAt": "2026-05-26T12:38:16.369Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "払い戻し、払い戻す"
+                    }
+                ]
+            },
+            {
+                "id": "5d7e2ded-f208-42e7-a9fc-16e692d812c4",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "warehouse",
+                "createdAt": "2026-05-26T12:44:56.270Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "倉庫"
+                    }
+                ]
+            },
+            {
+                "id": "4aea9731-a23b-4527-b94e-ee76224002d0",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "merger",
+                "createdAt": "2026-05-26T12:45:18.049Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "〜（企業など）との合併（with）"
+                    }
+                ]
+            },
+            {
+                "id": "12fcdb2f-15fd-45c5-86c3-28b95b0dca3e",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "plumber",
+                "createdAt": "2026-05-26T12:46:48.311Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "配管工"
+                    }
+                ]
+            },
+            {
+                "id": "c0a3712d-75f5-4c07-ae23-143e6999ff16",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "appliance",
+                "createdAt": "2026-05-26T12:48:37.493Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "（家庭用の）器具、機器"
+                    }
+                ]
+            },
+            {
+                "id": "b5d72d59-4c98-47b7-a541-0ee97f855e32",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "supervisor",
+                "createdAt": "2026-05-26T12:49:52.155Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "監督、監督者"
+                    }
+                ]
+            },
+            {
+                "id": "024f49c0-e25c-4869-afb4-a865c493e14f",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "agenda",
+                "createdAt": "2026-05-26T12:50:04.796Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "議題"
+                    }
+                ]
+            },
+            {
+                "id": "db61dce5-272d-4c42-97b8-5aaec0adb279",
+                "sectionId": "9bb1a0f8-37fa-4fb3-aafd-3deb789890a6",
+                "english": "transit",
+                "createdAt": "2026-05-26T13:02:26.167Z",
+                "updatedAt": "2026-05-29T08:29:43.820Z",
+                "correctCount": 2,
+                "translations": [
+                    {
+                        "partOfSpeech": "other",
+                        "text": "輸送、輸送機関、通過、通行、乗り継ぎ"
+                    }
+                ]
+            },
+            {
+                "id": "95b7ab0b-6f01-4620-b0b9-08ab4cf027d8",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "expertise",
+                "createdAt": "2026-05-26T13:35:16.707Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（〜に関する）専門的知識[技術]（in~）"
+                    }
+                ]
+            },
+            {
+                "id": "3923adf1-dabe-49ef-a856-85e0923be241",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "beverage",
+                "createdAt": "2026-05-28T04:37:27.484Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（水以外の）飲み物"
+                    }
+                ]
+            },
+            {
+                "id": "15e866d0-660f-4bc3-970c-3f149723615b",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "detour",
+                "createdAt": "2026-05-28T04:37:33.057Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "迂回路"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "迂回する"
+                    }
+                ]
+            },
+            {
+                "id": "8cd55a5e-bc66-4eef-9790-5389ef11840e",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "pharmacy",
+                "createdAt": "2026-05-28T04:37:41.069Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "薬局"
+                    }
+                ]
+            },
+            {
+                "id": "cdfa8534-338d-4515-b41a-e155da5aef9e",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "shipment",
+                "createdAt": "2026-05-28T04:39:29.716Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "積荷、出荷、配送"
+                    }
+                ]
+            },
+            {
+                "id": "6d737ac1-5e83-45c9-8262-c4bc6910fac6",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "audit",
+                "createdAt": "2026-05-28T04:39:41.694Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "監査、会計監査"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "監査する"
+                    }
+                ]
+            },
+            {
+                "id": "63a6cbdf-3edf-4b4c-abfc-365b5a6498c1",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "auditor",
+                "createdAt": "2026-05-28T04:39:51.257Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "監査役、会計監査役"
+                    }
+                ]
+            },
+            {
+                "id": "14169025-a2e4-44b4-bb11-9bcc95808491",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "bid",
+                "createdAt": "2026-05-28T04:41:28.022Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "〜（工事など）の入札（for）"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "〜を入札する（for）、AをBにつける（bid A for B）"
+                    }
+                ]
+            },
+            {
+                "id": "aa8a2df6-3b8c-484d-9e2c-f57469945fff",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "recipient",
+                "createdAt": "2026-05-28T04:44:50.106Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "〜の受領者（of）"
+                    }
+                ]
+            },
+            {
+                "id": "46b05633-f1e2-42d3-ac88-3c17bc666c71",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "amendment",
+                "createdAt": "2026-05-28T04:45:05.156Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "〜（法律など）の修正（to）"
+                    }
+                ]
+            },
+            {
+                "id": "ae7756aa-744d-4703-90a4-d43c55f14315",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "token",
+                "createdAt": "2026-05-28T04:45:07.914Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "印、代用硬貨、トークン"
+                    }
+                ]
+            },
+            {
+                "id": "81401835-7d21-4679-8961-c72e18334a3a",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "workplace",
+                "createdAt": "2026-05-28T04:45:22.100Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "職場"
+                    }
+                ]
+            },
+            {
+                "id": "bc3eaeda-a049-4a61-81e1-353a1d61e4a6",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "coworker",
+                "createdAt": "2026-05-28T04:48:59.944Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "同僚"
+                    }
+                ]
+            },
+            {
+                "id": "ba61640d-acd8-4394-b4d4-14b1d588300e",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "pedestrian",
+                "createdAt": "2026-05-28T04:49:30.008Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "歩行者"
+                    },
+                    {
+                        "partOfSpeech": "adjective",
+                        "text": "歩行用の"
+                    }
+                ]
+            },
+            {
+                "id": "806c8790-001c-420b-8ec8-55277c831b3e",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "specification",
+                "createdAt": "2026-05-28T04:49:40.443Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（通例複数形）仕様書"
+                    }
+                ]
+            },
+            {
+                "id": "70e3735e-03bc-4853-969c-24e3d1b581ed",
+                "sectionId": "59ac3f6f-aea3-4244-a923-e6538816ef5b",
+                "english": "subsidiary",
+                "createdAt": "2026-05-28T04:49:57.766Z",
+                "updatedAt": "2026-05-30T01:33:18.281Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "子会社"
+                    },
+                    {
+                        "partOfSpeech": "adjective",
+                        "text": "補助的な、〜に付随する（to）"
+                    }
+                ]
+            },
+            {
+                "id": "e2a236a0-de4c-4290-9f20-ffd27fa2a259",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "landmark",
+                "createdAt": "2026-05-28T04:54:55.179Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（陸上の）目印、画期的な出来事"
+                    },
+                    {
+                        "partOfSpeech": "adjective",
+                        "text": "画期的な"
+                    }
+                ]
+            },
+            {
+                "id": "a27b1d74-3693-477d-8278-09d6d3cf3962",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "attire",
+                "createdAt": "2026-05-28T04:56:05.327Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "服装、衣装"
+                    }
+                ]
+            },
+            {
+                "id": "aea2030f-6b1f-4b0b-9ca2-fcbd77e8faab",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "outlet",
+                "createdAt": "2026-05-28T04:57:31.146Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "直販店、（電気の）コンセント、〜（感情など）の捌け口（for）"
+                    }
+                ]
+            },
+            {
+                "id": "6251bb47-1201-4bb6-b136-ffbee402757c",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "payroll",
+                "createdAt": "2026-05-28T04:57:51.637Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "従業員名簿"
+                    }
+                ]
+            },
+            {
+                "id": "1b91d5fc-a7df-47c3-9d03-13e1da091f9d",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "waste",
+                "createdAt": "2026-05-28T04:59:38.616Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "廃棄物、〜の浪費（of）"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "〜で無駄にする（on）"
+                    }
+                ]
+            },
+            {
+                "id": "2344e522-5a9f-4da7-b06e-78ff8492d768",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "commuter",
+                "createdAt": "2026-05-28T04:59:53.747Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "通勤"
+                    }
+                ]
+            },
+            {
+                "id": "0a1a2c39-ae2a-4333-8091-d2d617654678",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "flier",
+                "createdAt": "2026-05-28T05:00:23.425Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "チラシ、ビラ"
+                    }
+                ]
+            },
+            {
+                "id": "483a3915-2c18-47fd-a8c4-ecb417b4bb18",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "contractor",
+                "createdAt": "2026-05-28T05:00:49.825Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "建設業者、請負業者"
+                    }
+                ]
+            },
+            {
+                "id": "9364d6d4-b66b-4c26-85f5-2633a6ac82a4",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "retailer",
+                "createdAt": "2026-05-28T05:01:26.529Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "小売業者"
+                    }
+                ]
+            },
+            {
+                "id": "f86df50e-d53c-404a-8eab-f8733e5f5000",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "workforce",
+                "createdAt": "2026-05-28T05:01:40.232Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "全従業員"
+                    }
+                ]
+            },
+            {
+                "id": "b5843f0b-3933-4186-8b13-850ba34ba473",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "premium",
+                "createdAt": "2026-05-28T05:02:58.334Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "保険料、割増金、プレミアム、ハイオクガソリン"
+                    },
+                    {
+                        "partOfSpeech": "adjective",
+                        "text": "高級な、プレミアのついた"
+                    }
+                ]
+            },
+            {
+                "id": "19623c8c-8d52-4888-88b2-7dd2e691a27b",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "applicant",
+                "createdAt": "2026-05-28T05:03:50.526Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "〜への志願者、〜への応募者（for）"
+                    }
+                ]
+            },
+            {
+                "id": "1a803b3c-96e1-487b-9a14-794b917e1330",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "discretion",
+                "createdAt": "2026-05-28T05:05:17.658Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 2,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "自由裁量、判断の自由、思慮深さ"
+                    }
+                ]
+            },
+            {
+                "id": "750344a0-3b32-483c-8c53-db084dbc80c0",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "untrepreneur",
+                "createdAt": "2026-05-28T05:06:40.722Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "起業家、実業家"
+                    }
+                ]
+            },
+            {
+                "id": "a073c72c-3264-4b17-88f4-ed2f799ce54d",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "vendor",
+                "createdAt": "2026-05-28T05:07:29.654Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 4,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "露天商人、行商人、販売業者"
+                    }
+                ]
+            },
+            {
+                "id": "180d12cb-786f-422f-ac14-14302b835d6f",
+                "sectionId": "89fd4bed-bfc1-423e-8333-1dea8429a6cc",
+                "english": "duplicate",
+                "createdAt": "2026-05-28T05:07:53.389Z",
+                "updatedAt": "2026-05-30T01:37:52.257Z",
+                "correctCount": 3,
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "複製、複写"
+                    }
+                ]
+            },
+            {
+                "id": "c39dff4b-09c6-4881-b4b9-3d0bcdf1cdc2",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "shareholder",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "株主"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:16:17.726Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "1dd77a49-6172-48bc-b210-9148570b1c75",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "souvenir",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（〜の）記念品（~of）、土産（~of）"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:17:22.438Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "d668dfb8-8d77-4784-bb5d-48e90422241e",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "tuition",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "授業料、授業、指導"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:17:39.390Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "64be01d8-fd1e-4b0e-b37d-a91776827af3",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "amenity",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（通例~ies）便利な施設"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:18:04.258Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "e1d2cdc7-3796-42da-a50a-f012ce08ab7a",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "contingency",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "不慮の事故、偶発事件"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:19:21.614Z",
+                "updatedAt": "2026-05-29T08:28:36.334Z",
+                "correctCount": 1
+            },
+            {
+                "id": "309e3f9d-9f39-439c-baf0-35e81a5fc51c",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "periodical",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "定期刊行物、雑誌"
+                    },
+                    {
+                        "partOfSpeech": "adjective",
+                        "text": "定期刊行の"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:20:08.833Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "095473da-f8fe-4980-b3d9-a2465215856d",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "voucher",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "商品引換券、割引券、クーポン券"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:20:37.856Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "7872cdad-b512-432c-918c-542ce06d267b",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "enrollment",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "入学[登録]者数、入学、入金"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:21:14.184Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "c17f2475-1000-4994-a0ed-07779c0834ab",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "pharmacist",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "薬剤師"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:22:05.621Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "a4135501-d539-4fba-a67c-9100f3994234",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "wheelbarrow",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "手押し車"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:22:23.050Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "d0b6f14b-e961-47fe-9b90-e1ac7e8efda5",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "correspondence",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（〜との）通信、文通（with ~）、（集合的に）通信文、往復書簡"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:23:15.237Z",
+                "updatedAt": "2026-05-30T01:39:47.064Z",
+                "correctCount": 2
+            },
+            {
+                "id": "e13e338e-72e3-46dc-a8a1-f1badc94f2c5",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "feedback",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（〜についての）（利用者などの）反応、反響、感想（on ~, about ~）"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:24:12.057Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "b8b77c61-3513-4181-8573-5b069ebf90ea",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "orientation",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "職業指導、オリエンテーション"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:25:31.214Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "ea5a1411-e79d-4225-b221-bfe771eb679d",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "dividend",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（株の）配当（金）"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:25:58.897Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "5319ad6b-785d-4f60-9b18-6c7efc320607",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "inconvenience",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "不便、不都合、迷惑"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "〜に迷惑をかける"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:26:28.017Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "41e42b65-e6db-4978-aaac-c0f18e8fff8c",
+                "sectionId": "89bc3c76-d50d-4ea2-89b3-4295926af41b",
+                "english": "supplier",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "供給業者"
+                    }
+                ],
+                "createdAt": "2026-05-29T08:26:38.617Z",
+                "updatedAt": "2026-05-30T01:41:27.015Z",
+                "correctCount": 3
+            },
+            {
+                "id": "bfb14c27-148e-4e2c-bf1e-fd520878f461",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "directory",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "住所録、名簿"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:07:18.926Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "079a605e-d305-40f0-99f8-99ebdb0e4d87",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "malfunction",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（機械などの）不調、故障、（器官などの）機能不全"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "故障する"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:15:15.350Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "189d2449-1fe8-4a5f-b5b5-d202a2347c4b",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "memorandom",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "社内メモ"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:20:58.040Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "38930814-147f-4070-89dc-0440414a564a",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "paycheck",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "給料"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:21:28.827Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "43180ea6-5a21-404d-9bab-e4123ca53dc3",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "revision",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "修正"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:21:55.037Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "a2253e08-ff60-4515-b008-f1dfb5779022",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "wholesale",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "卸売"
+                    },
+                    {
+                        "partOfSpeech": "adjective",
+                        "text": "卸売の"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:22:18.048Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "563c6372-be34-471f-9766-88d2efd4d8de",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "diagnosis",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "診断"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:23:28.928Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "1bbcffe7-0ae3-4e57-9388-87d7db673927",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "duration",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "継続期間"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:23:49.779Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "56a8dd2f-3a90-41f1-89fc-e12355e8ca27",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "renovation",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "改装"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:24:11.380Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "ba61545c-b6a7-4608-88c4-67ef77b21e39",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "vacancy",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "空室、（職位などの）空き"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:24:34.514Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "4cb72d56-86c6-43fc-81aa-a4e08d45efc7",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "atendee",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "出席者"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:25:02.876Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "44533d7c-b090-440b-a9ee-23c0ec84df61",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "leaflet",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "チラシ"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "（〜に）チラシを配る（to ~）"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:25:08.906Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "58c1a87e-87c0-4eda-a9a1-2ed4f56e2805",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "resignation",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "辞職、辞表"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:25:15.448Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "0c71ef9f-7428-42a8-925d-8f0b92370ffb",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "supplement",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "補給剤、（〜の）補足（to ~）、（〜の）付録（to~）"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "AをBで補う（supplement A with B）"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:27:13.104Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "ea0a5e25-d4b4-4ea2-a4bf-97713c37a123",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "lease",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "（〜の）賃貸借契約（on ~）"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "〜を（...に）賃貸する（to ...）、〜を（...から）賃借する（from ...）"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:31:22.712Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            },
+            {
+                "id": "1000c226-188c-4a30-a00c-7cbc8ec219ab",
+                "sectionId": "94f05834-c12d-4476-89d6-957da5ad7af1",
+                "english": "shuttle",
+                "translations": [
+                    {
+                        "partOfSpeech": "noun",
+                        "text": "定期往復便"
+                    },
+                    {
+                        "partOfSpeech": "verb",
+                        "text": "（〜の間を）往復する（between ~）"
+                    }
+                ],
+                "createdAt": "2026-05-30T02:27:40.573Z",
+                "updatedAt": "2026-05-30T02:44:01.197Z",
+                "correctCount": 2
+            }
+        ]
+    },
+    "version": 2
+}
