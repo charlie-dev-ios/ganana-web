@@ -34,6 +34,7 @@
 | UIコンポーネント | shadcn/ui | - | Radix UIベース |
 | テスト | Vitest | 4.0.16 | + Testing Library |
 | バリデーション | Zod | 4.3.4 | |
+| 認証 | Supabase Auth（`@supabase/ssr`） | 0.12.x | サーバー側のみで利用 |
 | アイコン | lucide-react | - | |
 | デプロイ | Vercel | - | |
 
@@ -365,10 +366,16 @@ bun check         # フォーマット + Lint を一括チェック（CI で実�
 
 ### 環境変数
 
-```bash
-# .env.local（例）
-NEXT_PUBLIC_API_URL=https://api.example.com
-```
+`.env.local.example` を `.env.local` にコピーして値を設定します。本番は Vercel の Project Settings > Environment Variables に設定します。
+
+| 変数 | 必須 | 説明 |
+| --- | :---: | --- |
+| `SUPABASE_URL` | ✓ | Supabase プロジェクトの URL（例: `https://xxxx.supabase.co`） |
+| `SUPABASE_ANON_KEY` | ✓ | Supabase の publishable（anon）キー |
+
+サーバー側でのみ使うため `NEXT_PUBLIC_` は付けません。未設定の場合はリクエスト時にエラーになります。
+
+ログインを試すには、Supabase の Redirect URL 許可リストに `<オリジン>/auth/callback` が登録されている必要があります（ganana-bff の `supabase/config.toml` で管理）。
 
 ---
 
@@ -381,4 +388,4 @@ NEXT_PUBLIC_API_URL=https://api.example.com
 
 ---
 
-**Last Updated**: 2026-05-19
+**Last Updated**: 2026-11-30
