@@ -68,10 +68,13 @@ ganana-web/
 │   └── stores/              # 状態管理
 ├── public/                  # 静的アセット
 │
+├── supabase/                # Supabase の設定（config.toml）と migration
+│
 ├── docs/                    # ドキュメント
 │   ├── constitution.md      # 開発原則
 │   ├── development.md       # 開発ガイド（本ファイル）
-│   └── architecture.md      # アーキテクチャ設計
+│   ├── architecture.md      # アーキテクチャ設計
+│   └── adr/                 # アーキテクチャ決定記録（ADR）
 │
 ├── specs/                   # 機能仕様書（speckit）
 ├── .specify/                # speckit設定
@@ -375,7 +378,31 @@ bun check         # フォーマット + Lint を一括チェック（CI で実�
 
 サーバー側でのみ使うため `NEXT_PUBLIC_` は付けません。未設定の場合はリクエスト時にエラーになります。
 
-ログインを試すには、Supabase の Redirect URL 許可リストに `<オリジン>/auth/callback` が登録されている必要があります（ganana-bff の `supabase/config.toml` で管理）。
+ログインを試すには、Supabase の Redirect URL 許可リストに `<オリジン>/auth/callback` が登録されている必要があります（`supabase/config.toml` の `additional_redirect_urls` で管理）。
+
+### Supabase の設定・migration の反映
+
+`supabase/` 配下の migration と設定（`config.toml`）は GitHub Actions（`.github/workflows/supabase.yml`）で本番プロジェクトへ自動反映します。
+
+| タイミング | 動作 |
+| --- | --- |
+| `main` 向け PR | `supabase db push --dry-run` で適用予定の migration を、`supabase config diff` で設定の差分を表示する（本番は変更しない） |
+| `main` へのマージ | `supabase db push` で migration を適用し、`supabase config push` で設定を反映する |
+
+いずれも `supabase/` 配下またはワークフロー自体に変更がある場合のみ実行されます。
+
+- Auth の Redirect URL などの設定は、ダッシュボードではなく `config.toml` を編集して PR で変更する
+- `config.toml` に書いていない項目（Google のクライアントシークレットなど）は反映時も本番の値が保たれる
+- ダッシュボードで直接変更した場合は `supabase config pull` で `config.toml` に取り込む（取り込まないと次回の反映で上書きされる）
+- migration の追加は `supabase migration new <名前>` で行う
+
+リポジトリの Settings > Secrets and variables > Actions に以下を登録します。
+
+| 種別 | 名前 | 内容 |
+| --- | --- | --- |
+| Secret | `SUPABASE_ACCESS_TOKEN` | Supabase の Personal Access Token（対象プロジェクトに Read-write 権限） |
+| Secret | `SUPABASE_DB_PASSWORD` | 本番プロジェクトの DB パスワード |
+| Variable | `SUPABASE_PROJECT_ID` | 本番プロジェクトの Project ref（`uhitgoiltoqygdwdskll`） |
 
 ---
 

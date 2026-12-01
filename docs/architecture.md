@@ -4,7 +4,7 @@
 
 Ganana Web は Next.js による Web フロントエンドアプリケーションです。
 Next.js のサーバー側（Route Handler / Server Component / Proxy）が BFF（Backend For Frontend）を兼ね、認証とセッション管理を担います。
-経緯は ganana-bff の [ADR 0003](https://github.com/charlie-dev-ios/ganana-bff/blob/main/docs/adr/0003-bff-in-nextjs.md) を参照してください。
+経緯は [ADR 0003](./adr/0003-bff-in-nextjs.md) を参照してください。
 
 ## システム構成
 
@@ -23,21 +23,23 @@ Next.js のサーバー側（Route Handler / Server Component / Proxy）が BFF�
 
 ## リポジトリ構成
 
-本リポジトリは Web フロントエンド単体構成です。詳細なディレクトリ構造は [開発ガイド](./development.md#プロジェクト構成) を参照してください。
+本リポジトリは Web アプリケーション（画面と BFF）と、Supabase の設定・migration（`supabase/`）を管理します。詳細なディレクトリ構造は [開発ガイド](./development.md#プロジェクト構成) を参照してください。
 
 **主要構成：**
 - `src/app/` - Next.js App Router
 - `src/components/` - UI コンポーネント
 - `src/lib/` - ユーティリティ・スキーマ
+- `supabase/` - Supabase の設定（`config.toml`）と migration
+- `docs/adr/` - アーキテクチャ決定記録（ADR）
 - `specs/` - 機能仕様書（speckit）
 - `.specify/` - speckit 設定・開発原則
 
 ## アーキテクチャ上の設計決定
 
-### フロントエンド単独リポジトリ
+### Web と Supabase の設定を同一リポジトリで管理
 
-- **理由**: Web の開発サイクルを API・モバイルから独立させる
-- **メリット**: デプロイ・依存管理がシンプル、リードタイム短縮
+- **理由**: Supabase を使うのは本リポジトリの Next.js のみであり、画面・認証・DB の変更を 1 つの PR で扱える
+- **経緯**: 以前は ganana-bff（Go の BFF）で管理していたが、BFF の保留に伴い移した（[ADR 0003](./adr/0003-bff-in-nextjs.md)）
 
 ### Next.js が BFF を兼ねる
 
@@ -93,3 +95,9 @@ Supabase Auth（Google ログイン）を `@supabase/ssr` で利用します。S
     ▼
 [Supabase]
 ```
+
+## ADR
+
+- [ADR 0001](./adr/0001-authentication-provider.md) — 認証基盤に Supabase Auth を採用する
+- [ADR 0002](./adr/0002-session-strategy.md) — BFF セッションを封緘クッキー方式とし、web / iOS を同一 BFF で扱う（ADR 0003 で置き換え）
+- [ADR 0003](./adr/0003-bff-in-nextjs.md) — BFF の役割を ganana-web（Next.js）に移し、Go の BFF を保留する
