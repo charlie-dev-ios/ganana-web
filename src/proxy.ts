@@ -3,6 +3,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import {
   getSessionCookieOptions,
   getSupabaseConfig,
+  type SupabaseConfig,
 } from "@/lib/supabase/config";
 
 /**
@@ -10,7 +11,15 @@ import {
  * Server Component はクッキーを書き込めないため、更新はここで行う。
  */
 export async function proxy(request: NextRequest) {
-  const { url, anonKey } = getSupabaseConfig();
+  let supabaseConfig: SupabaseConfig;
+  try {
+    supabaseConfig = getSupabaseConfig();
+  } catch (error) {
+    // 設定の不備でサイト全体を止めない。認証が必要な処理だけが失敗する
+    console.error(error instanceof Error ? error.message : String(error));
+    return NextResponse.next({ request });
+  }
+  const { url, anonKey } = supabaseConfig;
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(url, anonKey, {

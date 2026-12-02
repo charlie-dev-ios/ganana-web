@@ -70,6 +70,23 @@ describe("proxy", () => {
     ]);
   });
 
+  it("Supabase の設定が不正でもサイト全体を止めずにリクエストを通す", async () => {
+    vi.stubEnv("SUPABASE_ANON_KEY", "");
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+
+    const response = await proxy(
+      new NextRequest("https://app.example/dashboard"),
+    );
+
+    expect(response.status).toBe(200);
+    expect(createServerClient).not.toHaveBeenCalled();
+    expect(consoleError).toHaveBeenCalledWith(
+      expect.stringContaining("SUPABASE_ANON_KEY"),
+    );
+  });
+
   it("静的ファイルには適用しない", () => {
     expect(config.matcher).toEqual([expect.stringContaining("_next/static")]);
   });
