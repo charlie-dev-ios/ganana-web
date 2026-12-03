@@ -11,6 +11,7 @@ Linear のチケットを起点に、ブランチ作成から PR 作成までを
 
 | 領域 | 一次情報源 |
 |------|-----------|
+| プロダクト原則（ターゲット・機能/デザインの判断基準） | `docs/product-principles.md` |
 | 開発原則（TDD 必須・YAGNI 等） | `docs/constitution.md` |
 | 技術スタック・コーディング規約・テスト規約・Git 規約・開発コマンド | `docs/development.md` |
 | コミット手順・メッセージ生成 | `commit` スキル（`.claude/commands/commit.md`） |
