@@ -21,12 +21,13 @@ create table public.trackers (
   name        text not null check (char_length(name) between 1 and 100),
   cadence     public.tracker_cadence not null,
   created_at  timestamptz not null default now(),
+  -- アーカイブした日時。記録を残したまま一覧から外す
   archived_at timestamptz,
   -- 子テーブルから (id, user_id) で参照し、持ち主の一致を制約で保証する
   unique (id, user_id)
 );
 
-comment on table public.trackers is '記録項目。1 つ以上のフィールドを持つ';
+comment on table public.trackers is '記録項目。1 つ以上のフィールドを持つ。削除するとフィールドと記録（履歴を含む）も消える';
 
 create table public.tracker_fields (
   id          uuid primary key default gen_random_uuid(),
@@ -52,6 +53,7 @@ create index tracker_fields_tracker_id_idx on public.tracker_fields (tracker_id,
 -- ============================================================
 
 -- 1 行が記録の 1 バージョン。編集・削除は新しいバージョンの追記で表す
+-- 行が消えるのは、記録項目またはユーザーを削除したときだけ
 create table public.entries (
   id          uuid primary key default gen_random_uuid(),
   -- 論理的な記録の ID。バージョン間で共通
@@ -122,8 +124,9 @@ alter table public.entry_values enable row level security;
 revoke all on public.trackers, public.tracker_fields, public.entries, public.entry_values, public.current_entries
   from anon, authenticated;
 
--- 記録項目: 読み取り・作成・一部の列の更新。削除はせずアーカイブする
-grant select, insert on public.trackers to authenticated;
+-- 記録項目: 読み取り・作成・一部の列の更新・削除
+-- 削除はフィールドと記録（履歴を含む）を道連れにする。残したい場合はアーカイブする
+grant select, insert, delete on public.trackers to authenticated;
 grant update (name, cadence, archived_at) on public.trackers to authenticated;
 grant select, insert on public.tracker_fields to authenticated;
 grant update (name, unit, position, archived_at) on public.tracker_fields to authenticated;
@@ -137,6 +140,9 @@ create policy "自分の記録項目を作れる" on public.trackers
   for insert to authenticated with check (user_id = (select auth.uid()));
 create policy "自分の記録項目を更新できる" on public.trackers
   for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+
+create policy "自分の記録項目を削除できる" on public.trackers
+  for delete to authenticated using (user_id = (select auth.uid()));
 
 create policy "自分のフィールドを読める" on public.tracker_fields
   for select to authenticated using (user_id = (select auth.uid()));

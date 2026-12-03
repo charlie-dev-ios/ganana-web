@@ -2,7 +2,7 @@
 -- 実行: supabase test db
 begin;
 
-select plan(38);
+select plan(44);
 
 -- テスト用のユーザー
 insert into auth.users (id, email) values
@@ -57,9 +57,9 @@ select lives_ok(
 update public.tracker_fields set name = '体重', unit = 'kg' where id = '20000000-0000-0000-0000-000000000001';
 
 select throws_ok(
-  $$ delete from public.trackers where id = '10000000-0000-0000-0000-000000000001' $$,
+  $$ delete from public.tracker_fields where id = '20000000-0000-0000-0000-000000000002' $$,
   '42501', null,
-  '記録項目は削除できない（アーカイブする）'
+  'フィールドは削除できない（アーカイブする）'
 );
 
 -- 別の記録項目（他の記録項目のフィールドを使えないことの確認用）
@@ -296,6 +296,43 @@ select throws_ok(
   ),
   'PT404', null,
   '他人の記録は編集できない'
+);
+
+select lives_ok(
+  $$ delete from public.trackers where id = '10000000-0000-0000-0000-000000000001' $$,
+  '他人の記録項目の削除はエラーにならないが、何も消えない'
+);
+
+-- ============================================================
+-- 記録項目の削除
+-- ============================================================
+select pg_temp.login_as('00000000-0000-0000-0000-00000000000a');
+
+select isnt_empty(
+  $$ select 1 from public.trackers where id = '10000000-0000-0000-0000-000000000001' $$,
+  '他人からは削除されていない'
+);
+
+select lives_ok(
+  $$ delete from public.trackers where id = '10000000-0000-0000-0000-000000000001' $$,
+  '自分の記録項目を削除できる'
+);
+
+select is_empty(
+  $$ select 1 from public.tracker_fields where tracker_id = '10000000-0000-0000-0000-000000000001' $$,
+  '記録項目を削除するとフィールドも消える'
+);
+
+select is_empty(
+  $$ select 1 from public.entries where tracker_id = '10000000-0000-0000-0000-000000000001'
+     union all
+     select 1 from public.entry_values where tracker_id = '10000000-0000-0000-0000-000000000001' $$,
+  '記録項目を削除すると記録も履歴ごと消える'
+);
+
+select isnt_empty(
+  $$ select 1 from public.trackers where id = '10000000-0000-0000-0000-000000000002' $$,
+  '他の記録項目は残る'
 );
 
 -- ============================================================
