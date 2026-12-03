@@ -44,7 +44,7 @@ create table public.tracker_fields (
   unique (id, tracker_id)
 );
 
-comment on table public.tracker_fields is '記録項目のフィールド（体重、回数など）';
+comment on table public.tracker_fields is '記録項目のフィールド（体重、回数など）。削除は delete_field を通す';
 
 create index tracker_fields_tracker_id_idx on public.tracker_fields (tracker_id, position);
 
@@ -53,7 +53,7 @@ create index tracker_fields_tracker_id_idx on public.tracker_fields (tracker_id,
 -- ============================================================
 
 -- 1 行が記録の 1 バージョン。編集・削除は新しいバージョンの追記で表す
--- 行が消えるのは、記録項目またはユーザーを削除したときだけ
+-- 行が消えるのは、記録項目・フィールド・ユーザーを削除したときだけ
 create table public.entries (
   id          uuid primary key default gen_random_uuid(),
   -- 論理的な記録の ID。バージョン間で共通
@@ -306,6 +306,60 @@ begin
 end;
 $$;
 
+-- フィールドを削除する。そのフィールドの値は履歴を含めて消える。
+-- 値が空になる記録（空の記録は「未記録」と区別がつかない）は、記録ごと履歴を含めて消す:
+--   - 削除済みでない記録で、最新バージョンの値が空になるもの
+--   - 削除済みの記録で、どのバージョンにも値が残らないもの
+create function public.delete_field(p_field_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_user_id    uuid := auth.uid();
+  v_tracker_id uuid;
+begin
+  if v_user_id is null then
+    raise exception 'ログインが必要です' using errcode = '42501';
+  end if;
+
+  select tracker_id into v_tracker_id
+  from public.tracker_fields
+  where id = p_field_id and user_id = v_user_id;
+
+  if v_tracker_id is null then
+    raise exception 'フィールドが見つかりません' using errcode = 'PT404';
+  end if;
+
+  delete from public.entry_values where field_id = p_field_id;
+  delete from public.tracker_fields where id = p_field_id;
+
+  delete from public.entries
+  where entry_id in (
+    select latest.entry_id
+    from (
+      select distinct on (entry_id) id, entry_id, deleted
+      from public.entries
+      where tracker_id = v_tracker_id
+      order by entry_id, version desc
+    ) latest
+    where (
+      not latest.deleted
+      and not exists (select 1 from public.entry_values v where v.entry_version_id = latest.id)
+    ) or (
+      latest.deleted
+      and not exists (
+        select 1
+        from public.entries past
+        join public.entry_values v on v.entry_version_id = past.id
+        where past.entry_id = latest.entry_id
+      )
+    )
+  );
+end;
+$$;
+
 -- 内部用の関数は直接呼べないようにする（スキーマの権限に加えて念のため）
 revoke all on function private.append_entry_version(uuid, integer, uuid, timestamptz, text, jsonb, boolean)
   from public, anon, authenticated;
@@ -314,6 +368,8 @@ revoke all on function private.latest_entry_version(uuid, integer) from public, 
 revoke all on function public.record_entry(uuid, timestamptz, text, jsonb) from public, anon;
 revoke all on function public.revise_entry(uuid, integer, timestamptz, text, jsonb) from public, anon;
 revoke all on function public.delete_entry(uuid, integer) from public, anon;
+revoke all on function public.delete_field(uuid) from public, anon;
 grant execute on function public.record_entry(uuid, timestamptz, text, jsonb) to authenticated;
 grant execute on function public.revise_entry(uuid, integer, timestamptz, text, jsonb) to authenticated;
 grant execute on function public.delete_entry(uuid, integer) to authenticated;
+grant execute on function public.delete_field(uuid) to authenticated;

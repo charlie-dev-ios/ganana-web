@@ -2,7 +2,7 @@
 -- 実行: supabase test db
 begin;
 
-select plan(44);
+select plan(56);
 
 -- テスト用のユーザー
 insert into auth.users (id, email) values
@@ -59,7 +59,7 @@ update public.tracker_fields set name = '体重', unit = 'kg' where id = '200000
 select throws_ok(
   $$ delete from public.tracker_fields where id = '20000000-0000-0000-0000-000000000002' $$,
   '42501', null,
-  'フィールドは削除できない（アーカイブする）'
+  'フィールドはテーブルから直接削除できない（delete_field を通す）'
 );
 
 -- 別の記録項目（他の記録項目のフィールドを使えないことの確認用）
@@ -303,10 +303,109 @@ select lives_ok(
   '他人の記録項目の削除はエラーにならないが、何も消えない'
 );
 
+select throws_ok(
+  $$ select public.delete_field('20000000-0000-0000-0000-000000000003') $$,
+  'PT404', null,
+  '他人のフィールドは削除できない'
+);
+
+-- ============================================================
+-- フィールドの削除
+-- ============================================================
+select pg_temp.login_as('00000000-0000-0000-0000-00000000000a');
+
+-- 睡眠（記録項目 2）に「寝つき」フィールドを足し、削除する前の記録を作る
+insert into public.tracker_fields (id, tracker_id, name, type, unit)
+  values ('20000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000002', '寝つき', 'number', 'min');
+
+create temp table e (label text primary key, entry_id uuid) on commit drop;
+grant all on e to authenticated;
+
+-- 両方のフィールドに値がある記録
+insert into e select 'both', public.record_entry('10000000-0000-0000-0000-000000000002', now(), 'Asia/Tokyo',
+  '[{"field_id": "20000000-0000-0000-0000-000000000003", "value": 7},
+    {"field_id": "20000000-0000-0000-0000-000000000004", "value": 15}]');
+-- 削除するフィールドだけに値がある記録
+insert into e select 'only', public.record_entry('10000000-0000-0000-0000-000000000002', now(), 'Asia/Tokyo',
+  '[{"field_id": "20000000-0000-0000-0000-000000000004", "value": 20}]');
+-- 編集で、削除するフィールドだけが残った記録（現在の値が空になる）
+insert into e select 'latest_only', public.record_entry('10000000-0000-0000-0000-000000000002', now(), 'Asia/Tokyo',
+  '[{"field_id": "20000000-0000-0000-0000-000000000003", "value": 6},
+    {"field_id": "20000000-0000-0000-0000-000000000004", "value": 10}]');
+select public.revise_entry((select entry_id from e where label = 'latest_only'), 1, now(), 'Asia/Tokyo',
+  '[{"field_id": "20000000-0000-0000-0000-000000000004", "value": 12}]');
+-- 過去のバージョンだけが削除するフィールドのみだった記録（現在の値は残る）
+insert into e select 'history_only', public.record_entry('10000000-0000-0000-0000-000000000002', now(), 'Asia/Tokyo',
+  '[{"field_id": "20000000-0000-0000-0000-000000000004", "value": 5}]');
+select public.revise_entry((select entry_id from e where label = 'history_only'), 1, now(), 'Asia/Tokyo',
+  '[{"field_id": "20000000-0000-0000-0000-000000000003", "value": 8},
+    {"field_id": "20000000-0000-0000-0000-000000000004", "value": 5}]');
+
+-- 削除済みで、削除するフィールドの値しか履歴に無い記録
+insert into e select 'deleted_only', public.record_entry('10000000-0000-0000-0000-000000000002', now(), 'Asia/Tokyo',
+  '[{"field_id": "20000000-0000-0000-0000-000000000004", "value": 3}]');
+select public.delete_entry((select entry_id from e where label = 'deleted_only'), 1);
+
+select lives_ok(
+  $$ select public.delete_field('20000000-0000-0000-0000-000000000004') $$,
+  '自分のフィールドを削除できる'
+);
+
+select is_empty(
+  $$ select 1 from public.tracker_fields where id = '20000000-0000-0000-0000-000000000004' $$,
+  'フィールドが消える'
+);
+
+select is_empty(
+  $$ select 1 from public.entry_values where field_id = '20000000-0000-0000-0000-000000000004' $$,
+  'そのフィールドの値は履歴を含めて消える'
+);
+
+select results_eq(
+  $$ select v.value::text from public.current_entries c
+       join public.entry_values v on v.entry_version_id = c.id
+      where c.entry_id = (select entry_id from e where label = 'both') $$,
+  $$ values ('7') $$,
+  '他のフィールドの値は残る'
+);
+
+select is_empty(
+  $$ select 1 from public.entries where entry_id = (select entry_id from e where label = 'only') $$,
+  '値がそのフィールドだけだった記録は、記録ごと消える（空の記録を残さない）'
+);
+
+select is_empty(
+  $$ select 1 from public.entries where entry_id = (select entry_id from e where label = 'latest_only') $$,
+  '現在の値が空になる記録は、履歴を含めて記録ごと消える'
+);
+
+select results_eq(
+  $$ select version, (select count(*)::int from public.entry_values where entry_version_id = c.id)
+       from public.current_entries c where entry_id = (select entry_id from e where label = 'history_only') $$,
+  $$ values (2, 1) $$,
+  '現在の値が残る記録は残る'
+);
+
+select is(
+  (select count(*)::int from public.entries where entry_id = (select entry_id from e where label = 'history_only')),
+  2,
+  '現在の値が残る記録は、過去のバージョンも残る'
+);
+
+select is_empty(
+  $$ select 1 from public.entries where entry_id = (select entry_id from e where label = 'deleted_only') $$,
+  '削除済みで、履歴に値が残らない記録も消える'
+);
+
+select throws_ok(
+  $$ select public.delete_field('20000000-0000-0000-0000-000000000004') $$,
+  'PT404', null,
+  '存在しないフィールドは削除できない'
+);
+
 -- ============================================================
 -- 記録項目の削除
 -- ============================================================
-select pg_temp.login_as('00000000-0000-0000-0000-00000000000a');
 
 select isnt_empty(
   $$ select 1 from public.trackers where id = '10000000-0000-0000-0000-000000000001' $$,
@@ -347,6 +446,12 @@ select throws_ok(
        '[{"field_id": "20000000-0000-0000-0000-000000000001", "value": 1}]') $$,
   '42501', null,
   '未ログインでは記録できない'
+);
+
+select throws_ok(
+  $$ select public.delete_field('20000000-0000-0000-0000-000000000003') $$,
+  '42501', null,
+  '未ログインではフィールドを削除できない'
 );
 
 select throws_ok(
