@@ -11,6 +11,7 @@ description: 現在のブランチの未マージ変更（origin/main..HEAD の 
 
 - 呼び出し側（人 or 他スキル）から **独立したコンテキスト** で実行されることを想定。実装者のバイアスを排し、純粋に成果物だけを見て判断する
 - レビューの一次基準は以下のプロジェクト固有規約
+  - `docs/product-principles.md`（プロダクト原則: ターゲット・機能/デザインの判断基準）
   - `docs/constitution.md`（開発原則: TDD 必須・AI-First・Simplicity / YAGNI）
   - `docs/development.md`（技術スタック・コーディング規約・テスト規約・Git 規約）
 - これらに書かれていない汎用的な観点（セキュリティ・可読性・保守性）も併せて確認する
@@ -36,6 +37,7 @@ git diff origin/main...HEAD                  # 実際の diff
 
 `Read` で以下を取得し、レビュー観点を頭に入れる:
 
+- `docs/product-principles.md`
 - `docs/constitution.md`
 - `docs/development.md`
 
@@ -51,7 +53,14 @@ git diff origin/main...HEAD                  # 実際の diff
 - **Simplicity / YAGNI**: 不要な抽象化・将来用の仮実装・使われていない引数や設定値はないか
 - **AI-First**: 機械可読性を損なう独自記法や暗黙の前提はないか
 
-#### 3.2 development.md 準拠
+#### 3.2 Product Principles 準拠
+
+- 変更が `docs/product-principles.md` のいずれかの原則に反していないか（特に「しない」に挙げた項目）
+- データの保存で、元の値・単位・時刻・記録元を失っていないか。「未記録」と「ゼロ」を混同していないか
+- 分野専用のロジックや画面になっていないか（汎用の部品で表現できないか）
+- UI の変更が「品質の基準」を満たしているか（体感速度、意味のある動き、数字の扱い、画面をまたぐ一貫性、欠損を隠していないか）
+
+#### 3.3 development.md 準拠
 
 - 技術スタックの選択（Vitest / Biome / Bun / shadcn-ui 等）から逸脱していないか
 - 命名規則・ファイル配置（`*.test.ts(x)` 同階層、ケバブ/PascalCase の区別 等）
@@ -60,7 +69,7 @@ git diff origin/main...HEAD                  # 実際の diff
 - Server / Client Component の境界が適切か
 - Git 規約（コミットメッセージの type/scope、subject 行の長さ、Claude フッターの混入）
 
-#### 3.3 汎用的な品質
+#### 3.4 汎用的な品質
 
 - **可読性**: 命名の妥当性、不要なコメント（「何を」を説明するコメント、現タスク参照、`// removed` 等の墓標）
 - **複雑性**: 早期 return で減らせるネスト、共通化されていない明白な重複
@@ -69,7 +78,7 @@ git diff origin/main...HEAD                  # 実際の diff
 - **セキュリティ**: OWASP Top 10（特に XSS、injection、認証/認可、機微情報のログ出力）
 - **依存追加**: `package.json` の差分があれば妥当性を確認
 
-#### 3.4 テストの質
+#### 3.5 テストの質
 
 - 実装と同じバグを再現するだけのテストになっていないか
 - モックが過剰で「実装の rewording」になっていないか
