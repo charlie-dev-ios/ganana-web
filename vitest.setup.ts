@@ -12,7 +12,8 @@ if (!globalThis.ResizeObserver) {
 
 // shadcn sidebar の useIsMobile は window.matchMedia を利用するが、
 // jsdom には実装されていないため最小限のスタブを用意する。
-if (!window.matchMedia) {
+// Route Handler などのテストは node 環境で動くため window がない場合は何もしない。
+if (typeof window !== "undefined" && !window.matchMedia) {
   window.matchMedia = (query: string): MediaQueryList => ({
     matches: false,
     media: query,
