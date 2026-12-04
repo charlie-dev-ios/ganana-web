@@ -2,7 +2,7 @@
 -- 実行: supabase test db
 begin;
 
-select plan(56);
+select plan(57);
 
 -- テスト用のユーザー
 insert into auth.users (id, email) values
@@ -31,10 +31,15 @@ select is(
   'user_id は省略するとログイン中のユーザーになる'
 );
 
+select lives_ok(
+  $$ insert into public.trackers (name, cadence) values ('家賃', 'monthly') $$,
+  'cadence に monthly を使える'
+);
+
 select throws_ok(
-  $$ insert into public.trackers (name, cadence) values ('x', 'monthly') $$,
+  $$ insert into public.trackers (name, cadence) values ('x', 'yearly') $$,
   '22P02', null,
-  'cadence は daily / weekly / irregular のみ'
+  'cadence は daily / weekly / monthly / irregular のみ'
 );
 
 select lives_ok(

@@ -6,7 +6,7 @@
 -- ============================================================
 
 -- 記録を期待する頻度。欠けの判定に使う
-create type public.tracker_cadence as enum ('daily', 'weekly', 'irregular');
+create type public.tracker_cadence as enum ('daily', 'weekly', 'monthly', 'irregular');
 
 -- フィールドの型。まずは数値のみ
 create type public.field_type as enum ('number');

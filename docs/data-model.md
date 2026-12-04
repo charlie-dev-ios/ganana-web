@@ -26,7 +26,7 @@ trackers（記録項目）            例: 「筋トレ: ベンチプレス」
 | `id` | uuid | |
 | `user_id` | uuid | 持ち主。省略するとログイン中のユーザー |
 | `name` | text | 1〜100 文字 |
-| `cadence` | `daily` / `weekly` / `irregular` | 記録を期待する頻度。欠けの判定に使う |
+| `cadence` | `daily` / `weekly` / `monthly` / `irregular` | 記録を期待する頻度。欠けの判定に使う |
 | `created_at` | timestamptz | |
 | `archived_at` | timestamptz | アーカイブした日時。記録を残したまま一覧から外す |
 
@@ -146,6 +146,7 @@ trackers（記録項目）            例: 「筋トレ: ベンチプレス」
 
 - `daily`: `current_entries` に、その `local_date` の記録が 1 つもない日
 - `weekly`: その週に記録が 1 つもない週。週の始まりは既定で日曜日
+- `monthly`: その月（記録した場所のタイムゾーンでの暦月）に記録が 1 つもない月
 - `irregular`: 欠けとして扱わない
 
 判定する期間は、記録項目の作成日から今日（閲覧しているタイムゾーンでの日付）までです。
