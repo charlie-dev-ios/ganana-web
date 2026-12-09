@@ -52,7 +52,11 @@
 
 - `src/app/page.tsx`（ログイン）はサイドバーなしで表示する
 - `src/app/(app)/` 以下はサイドバー付きのレイアウトで包み、未ログインなら `/` へリダイレクトする
-- 書き込みは Server Actions から Supabase の関数（`record_entry` など）を呼ぶ。入力は Zod で検証する
+- 「今日」は閲覧しているタイムゾーンで決める。ブラウザのタイムゾーンをクッキー（`tz`）に保存し、サーバーが読む
+- 読み取りは Server Component から行う（`src/lib/records/queries.ts`）。値は桁を保つため文字列（`value::text`）で受け取る
+- 書き込みは Server Actions（`src/lib/records/actions.ts`）から行い、記録は Supabase の関数（`record_entry` など）を通す。入力は Zod（`src/lib/records/schemas.ts`）で検証する
+- 欠けの判定は表示のたびに計算する（`src/lib/records/periods.ts`）
+- 推移グラフは記録 1 件を 1 点で描き、点を線でつながない（欠けをなめらかにつないで見せない）
 - `PT409`（他で編集された）は、最新を読み込み直すよう促す
 
 ## 実装の順序
@@ -64,6 +68,8 @@
 5. 記録の編集・削除・履歴
 6. 記録項目の設定（変更、アーカイブ、削除）
 7. エクスポート
+
+1〜6 は実装済みです。
 
 ## 未決事項
 
