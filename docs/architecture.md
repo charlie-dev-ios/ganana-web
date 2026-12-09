@@ -61,6 +61,10 @@ Next.js のサーバー側（Route Handler / Server Component / Proxy）が BFF�
 
 記録項目・記録のテーブル、権限、書き込み用の関数は [データモデル](./data-model.md) を参照してください。
 
+## 画面構成
+
+画面の一覧と遷移は [画面構成](./screens.md) を参照してください。
+
 ## 認証
 
 Supabase Auth（Google ログイン）を `@supabase/ssr` で利用します。Supabase クライアントは**サーバー側でのみ**使います。
