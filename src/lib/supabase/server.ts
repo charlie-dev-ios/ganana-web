@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { getSessionCookieOptions, getSupabaseConfig } from "./config";
+import type { Database } from "./database.types";
 
 /**
  * Server Component / Route Handler 用の Supabase クライアントを作る。
@@ -10,7 +11,7 @@ export async function createClient() {
   const cookieStore = await cookies();
   const { url, anonKey } = getSupabaseConfig();
 
-  return createServerClient(url, anonKey, {
+  return createServerClient<Database>(url, anonKey, {
     cookieOptions: getSessionCookieOptions(),
     cookies: {
       getAll: () => cookieStore.getAll(),
