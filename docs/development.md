@@ -395,6 +395,7 @@ bun check         # フォーマット + Lint を一括チェック（CI で実�
 - `config.toml` に書いていない項目（Google のクライアントシークレットなど）は反映時も本番の値が保たれる
 - ダッシュボードで直接変更した場合は `supabase config pull` で `config.toml` に取り込む（取り込まないと次回の反映で上書きされる）
 - migration の追加は `supabase migration new <名前>` で行う
+- DB のテストは pgTAP で `supabase/tests/database/*.test.sql` に書き、`supabase start` の後に `supabase test db` で実行する（CI ではまだ実行していない）
 
 リポジトリの Settings > Secrets and variables > Actions に以下を登録します。
 

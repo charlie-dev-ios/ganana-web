@@ -57,6 +57,10 @@ Next.js のサーバー側（Route Handler / Server Component / Proxy）が BFF�
 - **理由**: バンドルサイズの削減、初期表示の高速化
 - **方針**: クライアント機能が必要な箇所のみ `'use client'` を付与
 
+## データモデル
+
+記録項目・記録のテーブル、権限、書き込み用の関数は [データモデル](./data-model.md) を参照してください。
+
 ## 認証
 
 Supabase Auth（Google ログイン）を `@supabase/ssr` で利用します。Supabase クライアントは**サーバー側でのみ**使います。
@@ -101,3 +105,4 @@ Supabase Auth（Google ログイン）を `@supabase/ssr` で利用します。S
 - [ADR 0001](./adr/0001-authentication-provider.md) — 認証基盤に Supabase Auth を採用する
 - [ADR 0002](./adr/0002-session-strategy.md) — BFF セッションを封緘クッキー方式とし、web / iOS を同一 BFF で扱う（ADR 0003 で置き換え）
 - [ADR 0003](./adr/0003-bff-in-nextjs.md) — BFF の役割を ganana-web（Next.js）に移し、Go の BFF を保留する
+- [ADR 0004](./adr/0004-record-data-model.md) — 記録項目をフィールドの組み合わせとし、記録を追記のみで保存する
