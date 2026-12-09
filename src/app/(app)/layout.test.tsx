@@ -4,7 +4,10 @@ import AppLayout from "@/app/(app)/layout";
 import { requireUser } from "@/lib/auth/require-user";
 
 vi.mock("@/lib/auth/require-user", () => ({ requireUser: vi.fn() }));
-vi.mock("next/navigation", () => ({ usePathname: () => "/today" }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/today",
+  useRouter: () => ({ refresh: vi.fn() }),
+}));
 
 beforeEach(() => {
   vi.clearAllMocks();

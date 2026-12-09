@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AppShell } from "./AppShell";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/today",
+  useRouter: () => ({ refresh: vi.fn() }),
+}));
 
 describe("AppShell", () => {
   it("子要素を描画する", () => {
