@@ -1,17 +1,18 @@
+import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/lib/auth/require-user";
 
 interface HomeProps {
   searchParams: Promise<{ auth_error?: string }>;
 }
 
+/** ログイン画面。ログイン済みなら今日の画面へ進む。 */
 export default async function Home({ searchParams }: HomeProps) {
   const { auth_error: authError } = await searchParams;
-  const supabase = await createClient();
-  // getUser は Supabase Auth に問い合わせてトークンを検証する
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getCurrentUser();
+  if (user) {
+    redirect("/today");
+  }
 
   return (
     <div className="container mx-auto px-4 py-8 sm:py-12">
@@ -27,23 +28,10 @@ export default async function Home({ searchParams }: HomeProps) {
       )}
 
       <div className="mt-6">
-        {user ? (
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm">
-              ログイン中: <span className="font-medium">{user.email}</span>
-            </p>
-            <form action="/auth/logout" method="post">
-              <Button type="submit" variant="outline" size="sm">
-                ログアウト
-              </Button>
-            </form>
-          </div>
-        ) : (
-          <Button asChild>
-            {/* Route Handler への遷移のため next/link（プリフェッチあり）ではなく a 要素を使う */}
-            <a href="/auth/login">Google でログイン</a>
-          </Button>
-        )}
+        <Button asChild>
+          {/* Route Handler への遷移のため next/link（プリフェッチあり）ではなく a 要素を使う */}
+          <a href="/auth/login">Google でログイン</a>
+        </Button>
       </div>
     </div>
   );

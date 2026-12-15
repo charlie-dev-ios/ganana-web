@@ -16,7 +16,7 @@ beforeEach(() => {
 });
 
 describe("GET /auth/callback", () => {
-  it("認可コードをセッションに交換してトップへ戻す", async () => {
+  it("認可コードをセッションに交換して今日の画面へ進む", async () => {
     exchangeCodeForSession.mockResolvedValue({ error: null });
 
     const response = await GET(
@@ -24,7 +24,7 @@ describe("GET /auth/callback", () => {
     );
 
     expect(exchangeCodeForSession).toHaveBeenCalledWith("abc");
-    expect(response.headers.get("location")).toBe("https://app.example/");
+    expect(response.headers.get("location")).toBe("https://app.example/today");
   });
 
   it("交換に失敗したらエラーを伝える", async () => {

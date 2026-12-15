@@ -397,6 +397,21 @@ bun check         # フォーマット + Lint を一括チェック（CI で実�
 - migration の追加は `supabase migration new <名前>` で行う
 - DB のテストは pgTAP で `supabase/tests/database/*.test.sql` に書き、`supabase start` の後に `supabase test db` で実行する（CI ではまだ実行していない）
 
+### ローカルの Supabase で動かす
+
+Docker があれば、本番に触れずに画面を動かせます。
+
+```bash
+# DB・Auth・API だけを起動する（初回はイメージの取得に時間がかかる）
+bunx supabase@3.2.0 start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,realtime,storage-api,postgres-meta,mailpit
+
+# 表示された API_URL と ANON_KEY を .env.local の SUPABASE_URL / SUPABASE_ANON_KEY に設定して起動する
+bun run dev
+```
+
+- Google ログインはローカルでは使えないため、確かめるときは Auth の管理 API（`/auth/v1/admin/users`）でメールとパスワードのユーザーを作り、`signInWithPassword` で得たセッションのクッキーをブラウザに渡す
+- migration を変えたら、DB の型（`src/lib/supabase/database.types.ts`）を作り直す: `bunx supabase@3.2.0 gen types typescript --local --schema public > src/lib/supabase/database.types.ts && bunx biome format --write src/lib/supabase/database.types.ts`
+
 リポジトリの Settings > Secrets and variables > Actions に以下を登録します。
 
 | 種別 | 名前 | 内容 |

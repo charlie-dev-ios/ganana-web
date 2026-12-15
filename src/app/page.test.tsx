@@ -1,9 +1,15 @@
 import { render, screen } from "@testing-library/react";
+import { redirect } from "next/navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
 import { createClient } from "@/lib/supabase/server";
 
 vi.mock("@/lib/supabase/server", () => ({ createClient: vi.fn() }));
+vi.mock("next/navigation", () => ({
+  redirect: vi.fn(() => {
+    throw new Error("NEXT_REDIRECT");
+  }),
+}));
 
 const getUser = vi.fn();
 
@@ -31,22 +37,16 @@ describe("Home page", () => {
     expect(
       screen.getByRole("link", { name: "Google でログイン" }),
     ).toHaveAttribute("href", "/auth/login");
-    expect(
-      screen.queryByRole("button", { name: "ログアウト" }),
-    ).not.toBeInTheDocument();
   });
 
-  it("ログイン中ならメールアドレスとログアウトボタンを表示する", async () => {
+  it("ログイン中なら今日の画面へリダイレクトする", async () => {
     getUser.mockResolvedValue({
       data: { user: { id: "u1", email: "alice@example.com" } },
       error: null,
     });
-    await renderHome();
 
-    expect(screen.getByText("alice@example.com")).toBeInTheDocument();
-    const logout = screen.getByRole("button", { name: "ログアウト" });
-    expect(logout.closest("form")).toHaveAttribute("action", "/auth/logout");
-    expect(logout.closest("form")).toHaveAttribute("method", "post");
+    await expect(renderHome()).rejects.toThrow("NEXT_REDIRECT");
+    expect(redirect).toHaveBeenCalledWith("/today");
   });
 
   it("ログインに失敗して戻ってきたらエラーを表示する", async () => {
