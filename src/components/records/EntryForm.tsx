@@ -2,10 +2,12 @@
 
 import { History } from "lucide-react";
 import { type FormEvent, useState, useTransition } from "react";
+import { ChoiceButtons } from "@/components/common/ChoiceButtons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { recordEntry, reviseEntry } from "@/lib/records/actions";
+import { BOOLEAN_OPTIONS } from "@/lib/records/field-type";
 import { formatValue } from "@/lib/records/format";
 import {
   browserTimezone,
@@ -27,7 +29,8 @@ interface EntryFormProps {
 }
 
 interface ValueState {
-  value: string;
+  /** 数値は入力中の文字列、はい・いいえは真偽値。未入力は空文字 */
+  value: string | boolean;
   unit: string;
 }
 
@@ -115,35 +118,57 @@ export function EntryForm({
         </Button>
       )}
 
-      {tracker.fields.map((field) => (
-        <div key={field.id} className="grid grid-cols-[1fr_6rem] gap-2">
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor={`value-${field.id}`}>{field.name}</Label>
-            <Input
+      {tracker.fields.map((field) =>
+        field.type === "boolean" ? (
+          <div key={field.id} className="flex flex-col gap-1.5">
+            <span
               id={`value-${field.id}`}
-              inputMode="decimal"
-              autoComplete="off"
-              value={values[field.id].value}
-              onChange={(e) => setValue(field.id, { value: e.target.value })}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label
-              htmlFor={`unit-${field.id}`}
-              className="text-muted-foreground"
+              className="text-sm leading-none font-medium"
             >
-              単位
-            </Label>
-            <Input
-              id={`unit-${field.id}`}
-              aria-label={`${field.name}の単位`}
-              autoComplete="off"
-              value={values[field.id].unit}
-              onChange={(e) => setValue(field.id, { unit: e.target.value })}
+              {field.name}
+            </span>
+            <ChoiceButtons
+              labelledBy={`value-${field.id}`}
+              options={BOOLEAN_OPTIONS}
+              value={
+                typeof values[field.id].value === "boolean"
+                  ? (values[field.id].value as boolean)
+                  : null
+              }
+              onChange={(v) => setValue(field.id, { value: v ?? "" })}
+              clearable
             />
           </div>
-        </div>
-      ))}
+        ) : (
+          <div key={field.id} className="grid grid-cols-[1fr_6rem] gap-2">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor={`value-${field.id}`}>{field.name}</Label>
+              <Input
+                id={`value-${field.id}`}
+                inputMode="decimal"
+                autoComplete="off"
+                value={String(values[field.id].value)}
+                onChange={(e) => setValue(field.id, { value: e.target.value })}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label
+                htmlFor={`unit-${field.id}`}
+                className="text-muted-foreground"
+              >
+                単位
+              </Label>
+              <Input
+                id={`unit-${field.id}`}
+                aria-label={`${field.name}の単位`}
+                autoComplete="off"
+                value={values[field.id].unit}
+                onChange={(e) => setValue(field.id, { unit: e.target.value })}
+              />
+            </div>
+          </div>
+        ),
+      )}
 
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="occurred-at">日時</Label>

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createTracker } from "@/lib/records/actions";
@@ -30,11 +30,38 @@ describe("TrackerForm", () => {
       name: "ベンチプレス",
       cadence: "daily",
       fields: [
-        { name: "重量", unit: "kg" },
-        { name: "回数", unit: "" },
+        { name: "重量", unit: "kg", type: "number" },
+        { name: "回数", unit: "", type: "number" },
       ],
     });
     expect(push).toHaveBeenCalledWith("/trackers/t1");
+  });
+
+  it("はい・いいえのフィールドを作れる。単位の欄は出さない", async () => {
+    render(<TrackerForm />);
+    await userEvent.type(screen.getByLabelText("名前"), "ストレッチ");
+    await userEvent.type(
+      screen.getByLabelText("フィールド 1 の名前"),
+      "やった",
+    );
+    const type = screen.getByRole("group", { name: "フィールド 1 の型" });
+    expect(within(type).getByRole("button", { name: "数値" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await userEvent.click(
+      within(type).getByRole("button", { name: "はい・いいえ" }),
+    );
+    expect(
+      screen.queryByLabelText("フィールド 1 の単位"),
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "作成する" }));
+
+    expect(createTracker).toHaveBeenCalledWith({
+      name: "ストレッチ",
+      cadence: "daily",
+      fields: [{ name: "やった", unit: "", type: "boolean" }],
+    });
   });
 
   it("フィールドを取り除ける。最後の 1 つは取り除けない", async () => {

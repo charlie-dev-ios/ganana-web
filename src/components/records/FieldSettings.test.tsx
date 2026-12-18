@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -19,8 +19,8 @@ vi.mock("@/lib/records/actions", () => ({
 vi.mock("sonner", () => ({ toast: { success: vi.fn() } }));
 
 const fields: Field[] = [
-  { id: "f1", name: "重量", unit: "kg", position: 0 },
-  { id: "f2", name: "回数", unit: null, position: 1 },
+  { id: "f1", name: "重量", type: "number", unit: "kg", position: 0 },
+  { id: "f2", name: "回数", type: "number", unit: null, position: 1 },
 ];
 
 beforeEach(() => {
@@ -70,6 +70,59 @@ describe("FieldSettings", () => {
       "RPE",
     );
     await userEvent.click(screen.getByRole("button", { name: "追加" }));
-    expect(addField).toHaveBeenCalledWith("t1", { name: "RPE", unit: "" });
+    expect(addField).toHaveBeenCalledWith("t1", {
+      name: "RPE",
+      unit: "",
+      type: "number",
+    });
+  });
+
+  it("はい・いいえのフィールドを追加する。単位の欄は出さない", async () => {
+    render(<FieldSettings trackerId="t1" fields={fields} />);
+    await userEvent.type(
+      screen.getByLabelText("追加するフィールドの名前"),
+      "ストレッチした",
+    );
+    await userEvent.click(
+      within(
+        screen.getByRole("group", { name: "追加するフィールドの型" }),
+      ).getByRole("button", { name: "はい・いいえ" }),
+    );
+    expect(screen.queryByLabelText("単位")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "追加" }));
+    expect(addField).toHaveBeenCalledWith("t1", {
+      name: "ストレッチした",
+      unit: "",
+      type: "boolean",
+    });
+  });
+
+  it("はい・いいえのフィールドは型を示し、単位の欄を出さない", async () => {
+    render(
+      <FieldSettings
+        trackerId="t1"
+        fields={[
+          ...fields,
+          {
+            id: "f3",
+            name: "やった",
+            type: "boolean",
+            unit: null,
+            position: 2,
+          },
+        ]}
+      />,
+    );
+    expect(screen.queryByLabelText("やったの単位")).not.toBeInTheDocument();
+    const name = screen.getByLabelText("やったの名前");
+    const row = name.closest("form") as HTMLFormElement;
+    expect(within(row).getByText("はい・いいえ")).toBeInTheDocument();
+    await userEvent.clear(name);
+    await userEvent.type(name, "ストレッチ");
+    await userEvent.click(screen.getByRole("button", { name: "やったを保存" }));
+    expect(updateField).toHaveBeenCalledWith("f3", {
+      name: "ストレッチ",
+      unit: "",
+    });
   });
 });

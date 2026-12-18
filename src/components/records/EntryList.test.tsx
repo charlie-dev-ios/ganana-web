@@ -4,8 +4,8 @@ import type { Entry, Field } from "@/lib/records/types";
 import { EntryList } from "./EntryList";
 
 const fields: Field[] = [
-  { id: "f1", name: "重量", unit: "kg", position: 0 },
-  { id: "f2", name: "回数", unit: null, position: 1 },
+  { id: "f1", name: "重量", type: "number", unit: "kg", position: 0 },
+  { id: "f2", name: "回数", type: "number", unit: null, position: 1 },
 ];
 
 function entry(
@@ -94,5 +94,30 @@ describe("EntryList", () => {
       />,
     );
     expect(screen.getAllByText("Asia/Tokyo")).toHaveLength(3);
+  });
+
+  it("はい・いいえの値を言葉で表示する", () => {
+    render(
+      <EntryList
+        trackerId="t1"
+        fields={[
+          {
+            id: "b1",
+            name: "やった",
+            type: "boolean",
+            unit: null,
+            position: 0,
+          },
+        ]}
+        entries={[
+          {
+            ...entry("a", "2026-12-08T07:00:00+09:00", "2026-12-08"),
+            values: [{ fieldId: "b1", value: false, unit: null }],
+          },
+        ]}
+        viewerTimezone="Asia/Tokyo"
+      />,
+    );
+    expect(screen.getByText("いいえ")).toBeInTheDocument();
   });
 });

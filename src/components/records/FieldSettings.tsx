@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 import { type FormEvent, useState, useTransition } from "react";
 import { toast } from "sonner";
+import { ChoiceButtons } from "@/components/common/ChoiceButtons";
 import { ConfirmButton } from "@/components/common/ConfirmButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +15,11 @@ import {
   moveField,
   updateField,
 } from "@/lib/records/actions";
+import {
+  FIELD_TYPE_LABELS,
+  FIELD_TYPE_OPTIONS,
+  type FieldType,
+} from "@/lib/records/field-type";
 import type { Field } from "@/lib/records/types";
 
 interface FieldSettingsProps {
@@ -131,14 +137,20 @@ function FieldRow({
         maxLength={100}
         onChange={(e) => setName(e.target.value)}
       />
-      <Input
-        aria-label={`${field.name}の単位`}
-        className="w-24"
-        placeholder="単位"
-        value={unit}
-        maxLength={20}
-        onChange={(e) => setUnit(e.target.value)}
-      />
+      {field.type === "number" ? (
+        <Input
+          aria-label={`${field.name}の単位`}
+          className="w-24"
+          placeholder="単位"
+          value={unit}
+          maxLength={20}
+          onChange={(e) => setUnit(e.target.value)}
+        />
+      ) : (
+        <span className="w-24 text-xs text-muted-foreground">
+          {FIELD_TYPE_LABELS[field.type]}
+        </span>
+      )}
       <Button
         type="submit"
         variant="outline"
@@ -178,16 +190,21 @@ function AddFieldForm({
   onAdd,
 }: {
   pending: boolean;
-  onAdd: (input: FieldInputState, reset: () => void) => void;
+  onAdd: (
+    input: FieldInputState & { type: FieldType },
+    reset: () => void,
+  ) => void;
 }) {
   const [name, setName] = useState("");
   const [unit, setUnit] = useState("");
+  const [type, setType] = useState<FieldType>("number");
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    onAdd({ name, unit }, () => {
+    onAdd({ name, unit, type }, () => {
       setName("");
       setUnit("");
+      setType("number");
     });
   }
 
@@ -204,15 +221,26 @@ function AddFieldForm({
         />
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor="new-field-unit">単位</Label>
-        <Input
-          id="new-field-unit"
-          className="w-24"
-          value={unit}
-          maxLength={20}
-          onChange={(e) => setUnit(e.target.value)}
+        <span className="text-sm font-medium">型</span>
+        <ChoiceButtons
+          label="追加するフィールドの型"
+          options={FIELD_TYPE_OPTIONS}
+          value={type}
+          onChange={(v) => v && setType(v)}
         />
       </div>
+      {type === "number" && (
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor="new-field-unit">単位</Label>
+          <Input
+            id="new-field-unit"
+            className="w-24"
+            value={unit}
+            maxLength={20}
+            onChange={(e) => setUnit(e.target.value)}
+          />
+        </div>
+      )}
       <Button type="submit" variant="outline" disabled={pending}>
         追加
       </Button>

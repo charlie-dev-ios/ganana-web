@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { recordEntry, reviseEntry } from "@/lib/records/actions";
@@ -21,8 +21,8 @@ const tracker: Tracker = {
   createdAt: "2026-12-01T00:00:00Z",
   archivedAt: null,
   fields: [
-    { id: "f1", name: "重量", unit: "kg", position: 0 },
-    { id: "f2", name: "回数", unit: "回", position: 1 },
+    { id: "f1", name: "重量", type: "number", unit: "kg", position: 0 },
+    { id: "f2", name: "回数", type: "number", unit: "回", position: 1 },
   ],
 };
 
@@ -39,6 +39,17 @@ const lastEntry: Entry = {
   values: [
     { fieldId: "f1", value: "60.0", unit: "kg" },
     { fieldId: "f2", value: "10", unit: "回" },
+  ],
+};
+
+/** はい・いいえのフィールドを持つ記録項目 */
+const habit: Tracker = {
+  ...tracker,
+  id: "t2",
+  name: "ストレッチ",
+  fields: [
+    { id: "b1", name: "やった", type: "boolean", unit: null, position: 0 },
+    { id: "f3", name: "時間", type: "number", unit: "分", position: 1 },
   ],
 };
 
@@ -127,6 +138,82 @@ describe("EntryForm", () => {
         { fieldId: "f1", value: "65", unit: "kg" },
         { fieldId: "f2", value: "10", unit: "回" },
       ],
+    });
+  });
+
+  describe("はい・いいえのフィールド", () => {
+    it("はい・いいえを選んで記録する。単位の欄はない", async () => {
+      render(<EntryForm tracker={habit} onDone={onDone} />);
+      expect(screen.queryByLabelText("やったの単位")).not.toBeInTheDocument();
+      const group = screen.getByRole("group", { name: "やった" });
+      const no = within(group).getByRole("button", { name: "いいえ" });
+      expect(no).toHaveAttribute("aria-pressed", "false");
+      await userEvent.click(no);
+      expect(no).toHaveAttribute("aria-pressed", "true");
+      await userEvent.click(screen.getByRole("button", { name: "記録する" }));
+
+      expect(recordEntry).toHaveBeenCalledWith(
+        expect.objectContaining({
+          trackerId: "t2",
+          values: [
+            { fieldId: "b1", value: false, unit: "" },
+            { fieldId: "f3", value: "", unit: "分" },
+          ],
+        }),
+        1,
+      );
+    });
+
+    it("選んだほうをもう一度押すと、未入力に戻る", async () => {
+      render(<EntryForm tracker={habit} onDone={onDone} />);
+      const group = screen.getByRole("group", { name: "やった" });
+      const yes = within(group).getByRole("button", { name: "はい" });
+      await userEvent.click(yes);
+      await userEvent.click(yes);
+      expect(yes).toHaveAttribute("aria-pressed", "false");
+      await userEvent.click(screen.getByRole("button", { name: "記録する" }));
+      expect(recordEntry).toHaveBeenCalledWith(
+        expect.objectContaining({
+          values: [
+            { fieldId: "b1", value: "", unit: "" },
+            { fieldId: "f3", value: "", unit: "分" },
+          ],
+        }),
+        1,
+      );
+    });
+
+    it("編集では今の値を選んだ状態にする", () => {
+      render(
+        <EntryForm
+          tracker={habit}
+          entry={{
+            ...lastEntry,
+            values: [{ fieldId: "b1", value: true, unit: null }],
+          }}
+          onDone={onDone}
+        />,
+      );
+      const group = screen.getByRole("group", { name: "やった" });
+      expect(
+        within(group).getByRole("button", { name: "はい" }),
+      ).toHaveAttribute("aria-pressed", "true");
+    });
+
+    it("前回の値に、はい・いいえを言葉で出す", () => {
+      render(
+        <EntryForm
+          tracker={habit}
+          lastEntry={{
+            ...lastEntry,
+            values: [{ fieldId: "b1", value: false, unit: null }],
+          }}
+          onDone={onDone}
+        />,
+      );
+      expect(
+        screen.getByRole("button", { name: /前回の値（いいえ \/ —）/ }),
+      ).toBeInTheDocument();
     });
   });
 });

@@ -61,4 +61,31 @@ describe("記録項目の詳細画面", () => {
       "/trackers/t1/entries/e1",
     );
   });
+
+  it("はい・いいえのフィールドは、グラフの代わりに件数を示す", async () => {
+    vi.mocked(getTracker).mockResolvedValue({
+      ...TRACKER,
+      fields: [
+        { id: "b1", name: "やった", type: "boolean", unit: null, position: 0 },
+      ],
+    });
+    vi.mocked(listRecentEntries).mockResolvedValue([
+      entryVersion({
+        entryId: "e1",
+        values: [{ fieldId: "b1", value: true, unit: null }],
+      }),
+      entryVersion({
+        entryId: "e2",
+        values: [{ fieldId: "b1", value: true, unit: null }],
+      }),
+      entryVersion({
+        entryId: "e3",
+        values: [{ fieldId: "b1", value: false, unit: null }],
+      }),
+    ]);
+    await renderPage();
+    const tally = screen.getByRole("figure", { name: "やった" });
+    expect(tally).toHaveTextContent("はい2件");
+    expect(tally).toHaveTextContent("いいえ1件");
+  });
 });
