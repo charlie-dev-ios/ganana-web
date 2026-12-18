@@ -1,7 +1,12 @@
 import type { Cadence } from "./cadence";
+import { BOOLEAN_LABELS } from "./field-type";
 
-/** 値と単位を並べる。値は入力された桁のまま表示する（原則 2） */
-export function formatValue(value: string, unit: string | null): string {
+/** 値と単位を並べる。数値は入力された桁のまま表示する（原則 2） */
+export function formatValue(
+  value: string | boolean,
+  unit: string | null,
+): string {
+  if (typeof value === "boolean") return BOOLEAN_LABELS[`${value}`];
   return unit ? `${value} ${unit}` : value;
 }
 

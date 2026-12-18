@@ -8,8 +8,8 @@ export const TRACKER: Tracker = {
   createdAt: "2026-12-01T00:00:00Z",
   archivedAt: null,
   fields: [
-    { id: "f1", name: "重量", unit: "kg", position: 0 },
-    { id: "f2", name: "回数", unit: "回", position: 1 },
+    { id: "f1", name: "重量", type: "number", unit: "kg", position: 0 },
+    { id: "f2", name: "回数", type: "number", unit: "回", position: 1 },
   ],
 };
 

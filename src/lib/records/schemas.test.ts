@@ -23,10 +23,31 @@ describe("trackerInputSchema", () => {
       name: "ベンチプレス",
       cadence: "daily",
       fields: [
-        { name: "重量", unit: "kg" },
-        { name: "回数", unit: null },
+        { name: "重量", unit: "kg", type: "number" },
+        { name: "回数", unit: null, type: "number" },
       ],
     });
+  });
+
+  it("はい・いいえのフィールドを受け付け、単位は持たせない", () => {
+    const result = trackerInputSchema.parse({
+      name: "ストレッチ",
+      cadence: "daily",
+      fields: [{ name: "やった", unit: "回", type: "boolean" }],
+    });
+    expect(result.fields).toEqual([
+      { name: "やった", unit: null, type: "boolean" },
+    ]);
+  });
+
+  it("未知の型は拒否する", () => {
+    expect(
+      trackerInputSchema.safeParse({
+        name: "メモ",
+        cadence: "daily",
+        fields: [{ name: "本文", unit: "", type: "text" }],
+      }).success,
+    ).toBe(false);
   });
 
   it("フィールドが 1 つもなければ拒否する", () => {
@@ -105,6 +126,28 @@ describe("entryInputSchema", () => {
     });
     expect(result.values).toEqual([
       { fieldId: FIELD_ID, value: "0", unit: null },
+    ]);
+  });
+
+  it("はい・いいえの値を真偽値のまま受け付ける。いいえ（false）も値として残す", () => {
+    const result = entryInputSchema.parse({
+      ...valid,
+      values: [
+        { fieldId: FIELD_ID, value: false, unit: "" },
+        {
+          fieldId: "33333333-3333-4333-8333-333333333333",
+          value: true,
+          unit: null,
+        },
+      ],
+    });
+    expect(result.values).toEqual([
+      { fieldId: FIELD_ID, value: false, unit: null },
+      {
+        fieldId: "33333333-3333-4333-8333-333333333333",
+        value: true,
+        unit: null,
+      },
     ]);
   });
 

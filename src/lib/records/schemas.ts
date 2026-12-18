@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { CADENCES } from "./cadence";
+import { FIELD_TYPES } from "./field-type";
 
 const name = z
   .string()
@@ -19,7 +20,17 @@ export const cadenceSchema = z.enum(CADENCES as [string, ...string[]], {
   error: "頻度を選んでください",
 });
 
-export const fieldInputSchema = z.object({ name, unit });
+/** フィールドの変更。型は作成後に変えられない */
+export const fieldSettingsSchema = z.object({ name, unit });
+
+/** フィールドの作成。型を省くと数値。はい・いいえのフィールドは単位を持たない */
+export const fieldInputSchema = fieldSettingsSchema
+  .extend({
+    type: z
+      .enum(FIELD_TYPES, { error: "フィールドの型を選んでください" })
+      .default("number"),
+  })
+  .transform((f) => (f.type === "boolean" ? { ...f, unit: null } : f));
 export type FieldInput = z.infer<typeof fieldInputSchema>;
 
 export const trackerSettingsSchema = z.object({
@@ -44,11 +55,14 @@ export function normalizeNumber(input: string): string {
 
 const NUMBER_PATTERN = /^-?(\d+(\.\d*)?|\.\d+)$/;
 
-const entryValueSchema = z.object({
-  fieldId: z.uuid(),
-  value: z.string().transform(normalizeNumber),
-  unit,
-});
+/** 数値は文字列（空は未入力）、はい・いいえは真偽値で受け取る */
+const entryValueSchema = z
+  .object({
+    fieldId: z.uuid(),
+    value: z.union([z.boolean(), z.string().transform(normalizeNumber)]),
+    unit,
+  })
+  .transform((v) => (typeof v.value === "boolean" ? { ...v, unit: null } : v));
 
 const entryValuesSchema = z
   .array(entryValueSchema)
@@ -58,9 +72,12 @@ const entryValuesSchema = z
       .array(
         z.object({
           fieldId: z.string(),
-          value: z
-            .string()
-            .regex(NUMBER_PATTERN, { error: "数値を入力してください" }),
+          value: z.union([
+            z.boolean(),
+            z
+              .string()
+              .regex(NUMBER_PATTERN, { error: "数値を入力してください" }),
+          ]),
           unit: z.string().nullable(),
         }),
       )

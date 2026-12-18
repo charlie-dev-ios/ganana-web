@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Cadence } from "./cadence";
+import type { FieldType } from "./field-type";
 import type { Entry, Tracker } from "./types";
 
 // numeric は JSON の数値にすると末尾の 0 などの桁が失われるため、文字列で受け取る（原則 2）
 const ENTRY_COLUMNS =
-  "id, entry_id, version, occurred_at, timezone, local_date, source, deleted, created_at, entry_values(field_id, value::text, unit)";
+  "id, entry_id, version, occurred_at, timezone, local_date, source, deleted, created_at, entry_values(field_id, value::text, boolean_value, unit)";
 const TRACKER_COLUMNS =
-  "id, name, cadence, created_at, archived_at, tracker_fields(id, name, unit, position, archived_at)";
+  "id, name, cadence, created_at, archived_at, tracker_fields(id, name, type, unit, position, archived_at)";
 
 interface TrackerRow {
   id: string;
@@ -18,6 +19,7 @@ interface TrackerRow {
   tracker_fields: {
     id: string;
     name: string;
+    type: FieldType;
     unit: string | null;
     position: number;
     archived_at: string | null;
@@ -34,7 +36,13 @@ interface EntryRow {
   source: string;
   deleted: boolean;
   created_at: string;
-  entry_values: { field_id: string; value: string; unit: string | null }[];
+  /** value と boolean_value は、フィールドの型に応じてどちらか一方だけを持つ */
+  entry_values: {
+    field_id: string;
+    value: string | null;
+    boolean_value: boolean | null;
+    unit: string | null;
+  }[];
 }
 
 export function toTracker(row: TrackerRow): Tracker {
@@ -47,7 +55,13 @@ export function toTracker(row: TrackerRow): Tracker {
     fields: row.tracker_fields
       .filter((f) => !f.archived_at)
       .sort((a, b) => a.position - b.position)
-      .map(({ id, name, unit, position }) => ({ id, name, unit, position })),
+      .map(({ id, name, type, unit, position }) => ({
+        id,
+        name,
+        type,
+        unit,
+        position,
+      })),
   };
 }
 
@@ -64,7 +78,7 @@ export function toEntry(row: EntryRow): Entry {
     createdAt: row.created_at,
     values: row.entry_values.map((v) => ({
       fieldId: v.field_id,
-      value: v.value,
+      value: v.boolean_value ?? v.value ?? "",
       unit: v.unit,
     })),
   };
