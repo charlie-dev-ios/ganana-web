@@ -1,8 +1,11 @@
 import type { Cadence } from "./cadence";
+import type { FieldType } from "./field-type";
 
 export interface Field {
   id: string;
   name: string;
+  type: FieldType;
+  /** 既定の単位。はい・いいえのフィールドは持たない */
   unit: string | null;
   position: number;
 }
@@ -19,8 +22,8 @@ export interface Tracker {
 
 export interface EntryValue {
   fieldId: string;
-  /** 入力された桁のままの値 */
-  value: string;
+  /** 数値は入力された桁のままの文字列、はい・いいえは真偽値 */
+  value: string | boolean;
   unit: string | null;
 }
 

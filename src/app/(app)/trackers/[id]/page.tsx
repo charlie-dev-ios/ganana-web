@@ -2,6 +2,7 @@ import { Settings } from "lucide-react";
 import Link from "next/link";
 import { PageContainer } from "@/components/common/PageContainer";
 import { PageHeader } from "@/components/common/PageHeader";
+import { BooleanFieldTally } from "@/components/records/BooleanFieldTally";
 import { CadenceBadge } from "@/components/records/CadenceBadge";
 import { EntryList } from "@/components/records/EntryList";
 import { FieldTrendChart } from "@/components/records/FieldTrendChart";
@@ -90,13 +91,23 @@ export default async function TrackerPage({ params }: PageProps) {
           <CardTitle>推移</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-6 md:grid-cols-2">
-          {tracker.fields.map((field) => (
-            <FieldTrendChart
-              key={field.id}
-              label={field.unit ? `${field.name} (${field.unit})` : field.name}
-              points={trendPoints(entries, field)}
-            />
-          ))}
+          {tracker.fields.map((field) =>
+            field.type === "boolean" ? (
+              <BooleanFieldTally
+                key={field.id}
+                label={field.name}
+                values={booleanValues(entries, field)}
+              />
+            ) : (
+              <FieldTrendChart
+                key={field.id}
+                label={
+                  field.unit ? `${field.name} (${field.unit})` : field.name
+                }
+                points={trendPoints(entries, field)}
+              />
+            ),
+          )}
         </CardContent>
       </Card>
 
@@ -122,9 +133,17 @@ function trendPoints(entries: Entry[], field: Field) {
   return entries
     .flatMap((entry) => {
       const v = entry.values.find((x) => x.fieldId === field.id);
-      return v
+      return typeof v?.value === "string"
         ? [{ time: Date.parse(entry.occurredAt), value: Number(v.value) }]
         : [];
     })
     .reverse();
+}
+
+/** はい・いいえのフィールドの値（値のない記録を除く） */
+function booleanValues(entries: Entry[], field: Field) {
+  return entries.flatMap((entry) => {
+    const v = entry.values.find((x) => x.fieldId === field.id);
+    return typeof v?.value === "boolean" ? [v.value] : [];
+  });
 }

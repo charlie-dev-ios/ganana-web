@@ -11,6 +11,11 @@ describe("formatValue", () => {
     expect(formatValue("70.50", "kg")).toBe("70.50 kg");
     expect(formatValue("8", null)).toBe("8");
   });
+
+  it("はい・いいえの値を言葉で表す", () => {
+    expect(formatValue(true, null)).toBe("はい");
+    expect(formatValue(false, null)).toBe("いいえ");
+  });
 });
 
 describe("formatDateTime / formatTime", () => {

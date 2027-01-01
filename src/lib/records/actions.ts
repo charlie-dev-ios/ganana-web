@@ -11,6 +11,7 @@ import {
   entryInputSchema,
   entryRevisionSchema,
   fieldInputSchema,
+  fieldSettingsSchema,
   trackerInputSchema,
   trackerSettingsSchema,
 } from "./schemas";
@@ -85,7 +86,7 @@ export async function createTracker(
       tracker_id: tracker.id,
       name: field.name,
       unit: field.unit,
-      type: "number" as const,
+      type: field.type,
       position,
     })),
   );
@@ -174,7 +175,7 @@ export async function addField(
     tracker_id: trackerId,
     name: parsed.data.name,
     unit: parsed.data.unit,
-    type: "number",
+    type: parsed.data.type,
     position: fields.length,
   });
   if (insertError) return dbError(insertError);
@@ -186,7 +187,7 @@ export async function updateField(
   fieldId: string,
   input: unknown,
 ): Promise<ActionResult> {
-  const parsed = fieldInputSchema.safeParse(input);
+  const parsed = fieldSettingsSchema.safeParse(input);
   if (!parsed.success) return invalid(parsed.error);
   if (!idSchema.safeParse(fieldId).success) return fail("フィールドが不正です");
 

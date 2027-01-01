@@ -62,29 +62,32 @@ export type Database = {
       };
       entry_values: {
         Row: {
+          boolean_value: boolean | null;
           entry_version_id: string;
           field_id: string;
           tracker_id: string;
           unit: string | null;
           user_id: string;
-          value: number;
+          value: number | null;
         };
         ComputedFields: never;
         Insert: {
+          boolean_value?: boolean | null;
           entry_version_id: string;
           field_id: string;
           tracker_id: string;
           unit?: string | null;
           user_id?: string;
-          value: number;
+          value?: number | null;
         };
         Update: {
+          boolean_value?: boolean | null;
           entry_version_id?: string;
           field_id?: string;
           tracker_id?: string;
           unit?: string | null;
           user_id?: string;
-          value?: number;
+          value?: number | null;
         };
         Relationships: [
           {
@@ -245,7 +248,7 @@ export type Database = {
       };
     };
     Enums: {
-      field_type: "number";
+      field_type: "number" | "boolean";
       tracker_cadence: "daily" | "weekly" | "monthly" | "irregular";
     };
     CompositeTypes: {
@@ -377,7 +380,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      field_type: ["number"],
+      field_type: ["number", "boolean"],
       tracker_cadence: ["daily", "weekly", "monthly", "irregular"],
     },
   },
